@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bytepair-bpe"
+version = "1.0.0"
+description = "Zero-dependency byte-level BPE tokenizer trainer and codec"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["bpe", "tokenizer", "nlp", "byte-pair-encoding", "llm"]
+
+[project.scripts]
+bpe-tokenizer = "bpe_tokenizer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

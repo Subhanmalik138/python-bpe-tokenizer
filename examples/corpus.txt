@@ -1,0 +1,20 @@
+Tokenizers turn text into numbers, and numbers are what language models
+actually read. A byte pair encoding tokenizer learns which pairs of
+symbols appear together most often in a corpus, merges them into a new
+symbol, and repeats the process until the vocabulary reaches the size
+you asked for. Common words become single tokens. Rare words split into
+familiar pieces. Names, code, and unusual spellings still work, because
+the vocabulary starts with every possible byte.
+
+Training a tokenizer on your own corpus teaches it the words, names, and
+phrases that matter in your domain. A medical corpus learns medical
+terms as single tokens. A codebase learns its identifiers. The same
+text then costs fewer tokens, which means longer context, faster
+inference, and lower bills when tokens are what you pay for.
+
+The merge order is the model. Encoding replays the merges from first to
+last, always combining the earliest learned pair present in the text.
+Decoding is simpler still: concatenate the bytes of every token and
+decode the result as UTF-8. Special tokens such as the end of text
+marker sit outside this process entirely; they are matched atomically,
+never merged, and never produced by accident from ordinary text.
